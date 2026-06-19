@@ -337,7 +337,13 @@ AZURE_STORAGE_CONNECTION_STRING=$STORAGE_CONN
 AZURE_STORAGE_CONTAINER=$PDF_CONTAINER
 "@
 
-Set-Content -Path ".env" -Value $envContent -Encoding utf8
+# Write UTF-8 without BOM — PowerShell 5.1's "-Encoding utf8" adds a BOM
+# which breaks dotenv parsers. Use .NET directly to avoid it.
+[System.IO.File]::WriteAllText(
+    (Join-Path (Get-Location) ".env"),
+    $envContent,
+    [System.Text.UTF8Encoding]::new($false)
+)
 Write-OK ".env written"
 
 # =============================================================================

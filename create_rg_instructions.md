@@ -1,63 +1,40 @@
-# Azure Resource Group Setup Instructions
+# Azure Resource Group Setup
 
-Follow these steps to log in to Azure and create a resource group for the LLMOps workshop.
-
----
-
-## Prerequisites
-
-- [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) installed
-- An active Azure subscription
+> For the full workshop setup (OpenAI, AI Search, Blob Storage), see **[azure_workshop_setup.md](./azure_workshop_setup.md)**.
 
 ---
 
-## Step 1: Log in to Azure
+## Quick Steps — Resource Group Only
+
+### Step 1: Log in to Azure
 
 ```bash
 az login
 ```
 
-This opens a browser window for authentication. Complete the sign-in flow.
-
----
-
-## Step 2: List Available Subscriptions
+### Step 2: List Available Subscriptions
 
 ```bash
 az account list --output table
 ```
 
-Identify the subscription you want to use from the output.
-
----
-
-## Step 3: Set the Active Subscription
+### Step 3: Set the Active Subscription
 
 ```bash
 az account set --subscription "YOUR_SUBSCRIPTION_ID"
 ```
 
-Replace `YOUR_SUBSCRIPTION_ID` with the actual subscription ID from the previous step.
-
----
-
-## Step 4: Create the Resource Group
+### Step 4: Create the Resource Group
 
 ```bash
-az group create --name faculty-llmops-rg --location centralindia
+az group create \
+  --name faculty-llmops-rg \
+  --location centralindia \
+  --output table
 ```
 
-| Parameter | Value |
-|-----------|-------|
-| `--name`  | `faculty-llmops-rg` |
-| `--location` | `centralindia` |
-
----
-
-## Step 5: Verify the Resource Group
+### Step 5: Verify
 
 ```bash
 az group show --name faculty-llmops-rg --output table
 ```
-
-You should see the resource group details confirming it was created successfully.

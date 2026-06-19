@@ -1,0 +1,27 @@
+# Copy this file to terraform.tfvars and adjust values before running.
+# terraform.tfvars is git-ignored — never commit real keys or credentials.
+
+resource_group_name = "faculty-llmops-rg"
+location            = "centralindia"
+openai_location     = "eastus"   # change if your quota is in another region
+prefix              = "llmops"
+
+# OpenAI model versions
+gpt4o_version     = "2024-11-20"
+gpt41_version     = "2025-04-14"
+embedding_model   = "text-embedding-3-small"
+embedding_version = "1"
+
+# Capacity in K tokens per minute
+gpt4o_capacity     = 10
+gpt41_capacity     = 10
+embedding_capacity = 10
+
+# Azure AI Search
+search_sku             = "basic"
+search_replica_count   = 1
+search_partition_count = 1
+
+# Blob Storage
+storage_sku        = "LRS"
+pdf_container_name = "pdfs"
